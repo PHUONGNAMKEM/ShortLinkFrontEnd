@@ -1,0 +1,21 @@
+.shiny-text {
+    background: linear-gradient(90deg,
+            #ff00cc,
+            #3333ff,
+            #ff00cc);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+    animation: shine linear infinite;
+}
+
+.shiny-text.disabled {
+    animation: none;
+}
+
+@keyframes shine {
+    to {
+        background-position: 200% center;
+    }
+}

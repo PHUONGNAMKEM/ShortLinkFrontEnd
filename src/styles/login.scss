@@ -1,0 +1,161 @@
+body {
+    background: #0a0a0f;
+}
+
+.neural-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    // width: 100%;
+    // height: 100%;
+    z-index: -100;
+    pointer-events: none;
+}
+
+.neural-node {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: #3b82f6;
+    border-radius: 50%;
+    opacity: 0.6;
+    animation: neuralPulse 4s ease-in-out infinite;
+}
+
+.neural-node:nth-child(1) {
+    top: 20%;
+    left: 15%;
+    animation-delay: 0s;
+}
+
+.neural-node:nth-child(2) {
+    top: 60%;
+    left: 80%;
+    animation-delay: 1s;
+}
+
+.neural-node:nth-child(3) {
+    top: 80%;
+    left: 20%;
+    animation-delay: 2s;
+}
+
+.neural-node:nth-child(4) {
+    top: 30%;
+    left: 70%;
+    animation-delay: 3s;
+}
+
+.neural-node:nth-child(5) {
+    top: 10%;
+    left: 60%;
+    animation-delay: 4s;
+}
+
+@keyframes neuralPulse {
+
+    0%,
+    100% {
+        opacity: 0.3;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.8;
+        transform: scale(1.5);
+    }
+}
+
+.login-container {
+    width: 100%;
+    max-width: 420px;
+    position: relative;
+    z-index: 1;
+}
+
+.login-card {
+    // background: rgba(15, 15, 20, 0.95);
+    // background: rgb(20 18 20);
+    background: #0f0c29;
+    // background: #111827;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(59, 130, 246, 0.2);
+    border-radius: 20px;
+    padding: 40px 32px;
+    position: relative;
+    overflow: hidden;
+}
+
+.smart-field {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.field-background {
+    position: absolute;
+    inset: 0;
+    background: rgba(30, 41, 59, 0.5);
+    border: 1px solid rgba(59, 130, 246, 0.2);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.smart-field input {
+    width: 100%;
+    padding: 16px;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #f8fafc;
+    font-size: 15px;
+    position: relative;
+    z-index: 2;
+}
+
+.smart-field label {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #64748b;
+    font-size: 15px;
+    pointer-events: none;
+    transition: all 0.3s ease;
+    background: rgba(15, 15, 20, 0.8);
+    padding: 0 4px;
+    z-index: 3;
+}
+
+/* Floating label */
+.smart-field input:focus+label,
+.smart-field input:not(:placeholder-shown)+label {
+    top: 0;
+    font-size: 12px;
+    font-weight: 500;
+    color: #3b82f6;
+    transform: translateY(-50%);
+}
+
+/* Focus effect */
+.smart-field input:focus~.field-background {
+    border-color: #3b82f6;
+    background: rgba(30, 41, 59, 0.8);
+    box-shadow: 0 0 6px rgba(59, 130, 246, 0.6);
+}
+
+/* Completion bar */
+.field-completion {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+    width: 0%;
+    transition: width 0.4s ease;
+    border-radius: 0 0 12px 12px;
+}
+
+.smart-field input:valid~.field-completion {
+    width: 100%;
+}
